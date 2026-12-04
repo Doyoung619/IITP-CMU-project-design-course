@@ -1,0 +1,2 @@
+paramiko
+tzdata; sys_platform == "win32"

@@ -1,9 +1,13 @@
 __pycache__/
 *.py[cod]
 *.sqlite3*
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
 *.log
 *.onnx
 *.pt
+.venv/
 .env
 .env.*
 console/devices.json
@@ -14,5 +18,7 @@ handoff/
 runs/
 simulated-runs/
 *.mp4
+*.mov
 *.webm
+*.pptx
 *.zip

@@ -19,7 +19,7 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from experiment import Experiment, WorkflowError, encode, utc
 from handoff import export_handoff, list_media_candidates
@@ -27,9 +27,9 @@ from transport import EdgeError, Poller, check_identity, deploy_edges, edge_requ
 
 
 SOURCE = Path(__file__).resolve().parent
-OUTPUT = SOURCE.parent
-DATA_DEFAULT = OUTPUT.parent / "work" / "asset-box" / "runs"
-EXPORT_DEFAULT = OUTPUT / "handoff"
+PRIVATE = SOURCE.parent / "private"
+DATA_DEFAULT = PRIVATE / "runs"
+EXPORT_DEFAULT = PRIVATE / "handoff"
 LOOPBACK = "127.0.0.1"
 STATIC = {
     "/": "film.html", "/film": "film.html", "/graph": "graph.html", "/lab": "index.html", "/dashboard": "index.html",
@@ -168,7 +168,7 @@ def link_phone_media(experiment, action):
         experiment.db.execute("INSERT INTO action VALUES (?,?)", (action_id, dt.datetime.now().timestamp()))
 
 
-def handler_for(experiment, export_root, port):
+def handler_for(experiment, export_root):
     export_lock = threading.Lock()
 
     class Handler(BaseHTTPRequestHandler):
@@ -179,6 +179,7 @@ def handler_for(experiment, export_root, port):
                 super().log_message(message, *args)
 
         def permitted(self, mutation=False):
+            port = self.server.server_port
             allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
             if self.headers.get("Host") not in allowed:
                 self.json(403, {"error": "노트북의 로컬 주소에서 콘솔을 열어 주세요."})
@@ -384,6 +385,7 @@ def main(argv=None):
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--data", type=Path, default=DATA_DEFAULT)
     parser.add_argument("--output", type=Path, default=EXPORT_DEFAULT)
+    parser.add_argument("--devices", type=Path, help="장치 설정 JSON 경로")
     parser.add_argument("--session")
     parser.add_argument("--new", action="store_true")
     parser.add_argument("--deploy", action="store_true")
@@ -393,10 +395,26 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.new and args.session is not None:
         parser.error("--new와 --session은 함께 사용하지 않습니다.")
-    device_config = read_json(SOURCE / "devices.json")
+    if not 0 <= args.port <= 65535:
+        parser.error("--port must be between 0 and 65535.")
+    if args.simulation and (args.deploy or args.command in {"doctor", "deploy"}):
+        parser.error("--simulation supports run, resume, and export without --deploy.")
+
+    mapping = args.devices or SOURCE / "devices.json"
+    if args.simulation and args.devices is None and not mapping.is_file():
+        mapping = SOURCE / "devices.example.json"
+    if not mapping.is_file():
+        parser.error(f"Device mapping was not found at {mapping}. Copy console/devices.example.json to "
+                     "console/devices.json, or pass --devices with your local mapping.")
     if args.simulation:
         args.data = args.data.parent / "simulated-runs"
-    path = session_path(args.data, args.session, args.new, device_config["timezone"])
+    try:
+        device_config = read_json(mapping)
+        path = session_path(args.data, args.session, args.new, device_config["timezone"])
+    except ZoneInfoNotFoundError as exc:
+        parser.error(f"Timezone {exc.args[0]!r} is unavailable. Check the mapping and install tzdata if needed.")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        parser.error(f"Could not use the device mapping or session. {exc}")
     if args.command == "export" and not (path / "central.sqlite3").exists():
         parser.error("내보낼 세션이 없습니다.")
     if args.command in {"run", "resume"}:
@@ -409,8 +427,8 @@ def main(argv=None):
                     webbrowser.open(url)
                 print(f"이미 사용 중인 콘솔 포트입니다. {url}", flush=True)
                 return 1
-    password = os.environ.pop("ASSET_BOX_SSH_PASSWORD", None)
     needs_ssh = not args.simulation and args.command != "export"
+    password = os.environ.pop("ASSET_BOX_SSH_PASSWORD", None) if needs_ssh else None
     if needs_ssh and password is None and not args.key:
         password = getpass.getpass("Pi SSH password: ")
     deployment = None
@@ -428,7 +446,8 @@ def main(argv=None):
     if args.command == "export":
         print(export_session(experiment, args.output))
         return 0
-    with ThreadingHTTPServer((LOOPBACK, args.port), handler_for(experiment, args.output, args.port)) as server:
+    with ThreadingHTTPServer((LOOPBACK, args.port), handler_for(experiment, args.output)) as server:
+        url = f"http://{LOOPBACK}:{server.server_port}/"
         if needs_ssh:
             for device in experiment.devices.values():
                 poller = Poller(device, password, experiment)
@@ -444,9 +463,9 @@ def main(argv=None):
                     print(f"Console state timer: {exc}", file=sys.stderr)
 
         threading.Thread(target=advance, name="take-timer", daemon=True).start()
-        print(f"Console http://{LOOPBACK}:{args.port}/ | session {path.name} | {utc()}", flush=True)
+        print(f"Console {url} | session {path.name} | {utc()}", flush=True)
         if args.open:
-            threading.Thread(target=webbrowser.open, args=(f"http://{LOOPBACK}:{args.port}/",), daemon=True).start()
+            threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
         try:
             server.serve_forever(poll_interval=0.3)
         except KeyboardInterrupt:
