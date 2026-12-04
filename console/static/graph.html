@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#151917">
+  <title>Asset Box · Live Graph</title>
+  <link rel="stylesheet" href="/film.css">
+  <script src="/sensor-chart.js" defer></script>
+  <script src="/relay-chart.js" defer></script>
+  <script src="/graph.js" defer></script>
+</head>
+<body class="graph-page">
+  <nav class="graph-mode" aria-label="Live display">
+    <button type="button" id="follow-shot" aria-pressed="true">Follow shot</button>
+    <button type="button" id="show-sensors" aria-pressed="false">Sensors</button>
+    <button type="button" id="show-camera" aria-pressed="false">Camera + chart</button>
+    <button type="button" id="show-relay" aria-pressed="false">A–B signal</button>
+  </nav>
+  <div id="sensor-surface">
+  <main class="sensor-trace" id="sensor-trace" aria-label="Live sensor graph">
+    <header class="trace-head">
+      <div><h1 id="trace-name">Live sensor graph</h1><p id="trace-baseline">Waiting for the filming console…</p></div>
+      <div class="trace-value"><b id="trace-value">—</b><span id="trace-unit"></span></div>
+    </header>
+    <canvas id="trace-chart" aria-label="Recent sensor readings"></canvas>
+    <footer class="trace-footer">
+      <p id="trace-caption" class="trace-caption">Last 45 seconds</p>
+      <div class="trace-status"><strong id="trace-state" class="trace-state">Connecting</strong><span id="trace-driver"></span></div>
+    </footer>
+  </main>
+  </div>
+  <main id="vision-surface" class="vision-surface" hidden>
+    <header class="vision-head">
+      <div><h1>Live camera + detection</h1><p id="vision-model">YOLO26n person detection · on Pi</p></div>
+      <div class="vision-options">
+        <label for="vision-box">Camera</label>
+        <select id="vision-box">
+          <option value="A">Box A</option><option value="B" selected>Box B</option><option value="both">Both boxes</option>
+        </select>
+      </div>
+    </header>
+    <div class="vision-layout" id="vision-layout">
+      <section class="vision-feeds" id="vision-feeds" aria-label="Live Pi camera feeds"></section>
+      <section class="vision-chart-panel" aria-labelledby="vision-chart-title">
+        <div class="vision-chart-head"><h2 id="vision-chart-title">People detected</h2><b id="vision-current">—</b></div>
+        <canvas id="vision-chart" aria-label="People detected in the last 25 seconds"></canvas>
+        <div class="vision-legend" id="vision-legend"></div>
+        <p id="vision-caption">Last 25 seconds · counts come from the frames shown on the left</p>
+      </section>
+    </div>
+    <section id="vision-event" class="vision-event" aria-label="Latest access event" hidden>
+      <b id="vision-event-title"></b><p id="vision-event-detail"></p>
+    </section>
+  </main>
+  <main id="relay-surface" class="vision-surface relay-graph" hidden>
+    <header class="vision-head">
+      <div><h1>Box A ↔ Box B signal</h1><p>Box replies through the laptop · each reply triggers the next signal</p></div>
+    </header>
+    <section class="relay-screen" aria-labelledby="relay-graph-title">
+      <div class="relay-plot-head"><h2 id="relay-graph-title">Live round trip</h2><b id="relay-graph-count">0 / 3 received</b></div>
+      <canvas id="relay-graph-canvas" role="img" aria-label="Round-trip graph of real Box A and Box B signals"></canvas>
+      <div class="relay-receipts" id="relay-graph-receipts"></div>
+    </section>
+  </main>
+</body>
+</html>

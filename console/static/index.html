@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Asset Box · 실험 콘솔</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand" aria-label="Asset Box 홈"><span class="brand-mark" aria-hidden="true">▣</span><span>Asset Box</span></a>
+      <nav aria-label="콘솔 메뉴">
+        <a href="#home" aria-current="page">홈</a>
+        <a href="#director">촬영</a>
+        <a href="#equipment">장비</a>
+        <a href="#report">운영 보고</a>
+      </nav>
+      <div class="topbar-actions">
+        <span id="connection" class="status neutral"><i></i>서버 확인 중</span>
+        <button type="button" class="icon-button" id="fullscreen" aria-label="전체 화면" title="전체 화면">⛶</button>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <p id="global-error" class="notice warning" role="alert" hidden></p>
+    <section id="home" class="view" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-main">
+          <div class="hero-kicker"><span class="live-dot"><i></i></span>실험 및 촬영</div>
+          <h1 id="home-title">촬영 감독 콘솔</h1>
+          <p>두 상자의 실제 반응을 보며 발표 장면을 촬영하고, 같은 세션에 센서와 사건 기록을 남기세요.</p>
+          <div class="action-row">
+            <button class="button light" id="start">처음부터 시작 <span aria-hidden="true">→</span></button>
+            <button class="button hero-secondary" id="resume">이어서 진행</button>
+          </div>
+        </div>
+        <div class="hero-side">
+          <span class="hero-side-label">현재 촬영 세션</span>
+          <strong id="home-session">세션 확인 중</strong>
+          <div class="hero-tally">
+            <div><b id="ready-count">—</b><span>촬영 가능</span></div>
+            <div><b id="held-count">—</b><span>보류</span></div>
+            <div><b id="saved-count">—</b><span>저장된 테이크</span></div>
+          </div>
+          <span id="home-mode" class="mode">실행 모드 확인 중</span>
+          <span id="pilot-available" class="mode" hidden>상자 B 파일럿 가능</span>
+        </div>
+      </div>
+      <div class="home-tools">
+        <button class="tool-tile" id="voice-test" type="button"><span class="tile-icon" aria-hidden="true">♪</span><span><b>음성 테스트</b><small id="voice-status">한국어 안내 확인</small></span><span class="tile-arrow" aria-hidden="true">↗</span></button>
+        <a class="tool-tile" href="#director"><span class="tile-icon" aria-hidden="true">▤</span><span><b>발표 선택</b><small>발표 1–4 및 추가 컷</small></span><span class="tile-arrow" aria-hidden="true">↗</span></a>
+        <a class="tool-tile" href="#equipment"><span class="tile-icon" aria-hidden="true">◉</span><span><b>장비 점검</b><small>센서, 카메라, 경보, 저장</small></span><span class="tile-arrow" aria-hidden="true">↗</span></a>
+        <button class="tool-tile" id="home-export" type="button"><span class="tile-icon" aria-hidden="true">⇩</span><span><b>자료 내보내기</b><small>발표 제작에 넘길 로그와 목록</small></span><span class="tile-arrow" aria-hidden="true">↗</span></button>
+      </div>
+      <div class="section-heading">
+        <div><h2>장비 상태</h2><p>이 노트북에서 확인한 최근 상태</p></div>
+        <a class="text-link" href="#equipment">자세히 보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="home-boxes" class="box-grid" aria-live="off"></div>
+      <aside class="supplies"><strong>촬영 전 준비물</strong><span>A/B 표시가 붙은 상자 두 개, 촬영용 휴대폰과 거치대, 책상 위치 표시 테이프</span></aside>
+    </section>
+
+    <section id="director" class="view" aria-labelledby="director-title" hidden>
+      <div class="section-heading view-heading">
+        <div><h1 id="director-title">촬영 진행</h1><p id="director-session">세션 확인 중</p></div>
+        <button class="button secondary" id="capture" type="button">화면 녹화 연결</button>
+      </div>
+      <div class="director-grid">
+        <aside class="panel shot-panel">
+          <h2>촬영 목록</h2>
+          <div id="shot-filters" class="filter-row" aria-label="발표 선택"></div>
+          <label class="field compact">촬영 모드
+            <select id="queue-mode">
+              <option value="all">전체 촬영</option>
+              <option value="held">보류된 장면만</option>
+              <option value="overview">Overview 추가 컷</option>
+              <option value="measure">측정만</option>
+            </select>
+          </label>
+          <p id="queue-estimate" class="muted small"></p>
+          <div id="shot-list" class="shot-list"></div>
+        </aside>
+        <div>
+          <article class="panel shot-main" id="shot-main" aria-live="off">
+            <p class="muted">촬영 목록을 불러오는 중입니다.</p>
+          </article>
+          <p class="shortcut-strip"><kbd>Space</kbd> 준비·다음 <kbd>R</kbd> 재촬영 <kbd>P</kbd> 일시정지 <kbd>Esc</kbd> 즉시 중단</p>
+          <details class="panel details" id="director-details">
+            <summary>측정 설정과 기록</summary>
+            <div class="form-grid">
+              <label class="field">기록 용도
+                <select id="run-purpose">
+                  <option value="pilot">파일럿 / 리허설</option>
+                  <option value="calibration">보정</option>
+                  <option value="training">학습</option>
+                  <option value="evaluation">평가</option>
+                  <option value="showcase">발표 영상</option>
+                  <option value="pickup">추가 컷</option>
+                </select>
+              </label>
+              <label class="field">평가 반복 목표
+                <select id="run-budget">
+                  <option value="1">리허설 1회</option>
+                  <option value="3">환경 변화 3회</option>
+                  <option value="10">파일럿 10회</option>
+                  <option value="20">표준 20회</option>
+                </select>
+              </label>
+            </div>
+            <p class="muted small" id="capture-state">화면 녹화 미연결. 휴대폰 영상과 관측 로그를 사용할 수 있습니다.</p>
+            <div id="technical-details"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipment" class="view" aria-labelledby="equipment-title" hidden>
+      <div class="section-heading view-heading">
+        <div><h1 id="equipment-title">장비 점검</h1><p>실제 수신 시각, 센서, 카메라와 경보를 확인합니다.</p></div>
+        <div class="action-row"><button class="button secondary" type="button" id="refresh">새로 확인</button><a class="button secondary" href="#clean">촬영용 화면</a></div>
+      </div>
+      <div id="detail-boxes" class="box-grid"></div>
+      <div id="equipment-table" class="panel equipment-panel"></div>
+      <details class="panel details equipment-panel">
+        <summary>설정과 시험 제어</summary>
+        <form class="inline-form" id="device-form">
+          <label class="field">담당자 <input name="operator" maxlength="80" required></label>
+          <label class="field">대상 <select name="device_id"><option value="A">상자 A</option><option value="B">상자 B</option></select></label>
+          <label class="field">작업
+            <select name="mode">
+              <option value="request_policy">출입 정책 변경 요청</option>
+              <option value="transport_block">측정 수신 일시 중단</option>
+              <option value="transport_restore">측정 수신 복구</option>
+              <option value="onboard">운영 등록</option>
+              <option value="decommission">운영 제외</option>
+            </select>
+          </label>
+          <label class="field" id="policy-input">출입 정책
+            <select name="policy"><option>Open Anytime</option><option>Open Periodic</option><option>Closed Anytime</option><option>Closed Periodic</option><option>Closed</option></select>
+          </label>
+          <label class="field" id="block-input" hidden>중단 시간
+            <select name="duration_seconds"><option value="12">12초</option><option value="30">30초</option><option value="60">60초</option></select>
+          </label>
+          <label class="field grow">조치 사유 <input name="note" maxlength="250"></label>
+          <button class="button primary" type="submit">설정 적용</button>
+        </form>
+        <p class="equipment-action-note small" id="device-action-note">노트북에서 보낸 요청과 장치에 적용된 버전을 확인하세요.</p>
+      </details>
+      <div class="section-heading"><div><h2>최근 사건</h2><p>상자와 서버가 기록한 사건</p></div></div>
+      <div id="equipment-events" class="panel"></div>
+    </section>
+
+    <section id="clean" class="view" aria-labelledby="clean-title" hidden>
+      <div class="section-heading view-heading">
+        <div><h1 id="clean-title">장비 상태</h1><p id="clean-mode">실행 모드 확인 중</p></div>
+        <a class="button secondary" href="#director">촬영 안내</a>
+      </div>
+      <div id="clean-boxes" class="box-grid clean-grid"></div>
+      <div class="section-heading"><div><h2>최근 사건</h2></div></div>
+      <div id="clean-events" class="panel"></div>
+    </section>
+
+    <section id="report" class="view" aria-labelledby="report-title" hidden>
+      <div class="section-heading view-heading">
+        <div><h1 id="report-title">운영 보고</h1><p>기간을 선택해 실제 관측과 운영 기록을 확인하세요.</p></div>
+        <button class="button primary" id="report-export" type="button">자료 내보내기</button>
+      </div>
+      <form class="panel report-form" id="report-form">
+        <label class="field">시작 <input type="datetime-local" name="start" required></label>
+        <label class="field">끝 <input type="datetime-local" name="end" required></label>
+        <label class="field">대상 <select name="box"><option value="">전체 상자</option><option value="A">상자 A</option><option value="B">상자 B</option></select></label>
+        <button type="submit" class="button secondary">조회</button>
+      </form>
+      <div id="report-body"></div>
+    </section>
+  </main>
+  <dialog id="voice-dialog" aria-labelledby="voice-title">
+    <h2 id="voice-title">한국어 음성 테스트</h2>
+    <p id="voice-result" role="status">한국어 음성을 찾는 중입니다.</p>
+    <form method="dialog" class="action-row">
+      <button class="button primary" id="voice-heard" value="heard">들렸어요</button>
+      <button class="button secondary" value="silent">자막으로 진행</button>
+    </form>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <h2 id="export-title">발표 자료 내보내기</h2>
+    <p id="export-result" role="status">현재까지 저장된 관측, 영상 목록과 측정 자료를 묶습니다.</p>
+    <div id="export-link"></div>
+    <details class="details media-linker">
+      <summary>휴대폰 영상 원본 연결</summary>
+      <p id="media-incoming" class="small" role="status">원본 폴더 위치를 조회하는 중입니다.</p>
+      <form id="media-form">
+        <div class="form-grid">
+          <label class="field">원본 파일 <select name="source_path" required></select></label>
+          <label class="field">테이크 <select name="take_id" required></select></label>
+          <label class="field">구간 시작 (초) <input name="segment_start_s" type="number" min="0" step="any"></label>
+          <label class="field">구간 끝 (초) <input name="segment_end_s" type="number" min="0" step="any"></label>
+        </div>
+        <p id="media-selection" class="small muted">연속 촬영 원본이면 해당 테이크의 구간을 지정해 주세요.</p>
+        <div class="action-row">
+          <button class="button secondary" type="button" id="media-refresh">원본 폴더 다시 확인</button>
+          <button class="button primary" type="submit" id="media-submit" disabled>선택한 원본 연결</button>
+        </div>
+      </form>
+      <p id="media-result" class="small" role="status"></p>
+    </details>
+    <form method="dialog" class="action-row">
+      <button class="button primary" id="export-run" type="button">파일 만들기</button>
+      <button class="button secondary">닫기</button>
+    </form>
+  </dialog>
+  <div id="slate-flash" aria-hidden="true" hidden></div>
+  <span class="sr-only" id="announcement" aria-live="polite"></span>
+</body>
+</html>

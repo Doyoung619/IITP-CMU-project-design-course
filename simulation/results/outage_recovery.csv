@@ -1,0 +1,4 @@
+modeled_outage_s,offline_injected_events,durable_at_edge_before_reconnect,send_once_unique_at_central,outbox_unique_at_central,retry_deliveries,duplicate_rows_added,unacked_after_retry
+8,8,8,0,8,8,0,0
+20,20,20,0,20,20,0,0
+60,60,60,0,60,60,0,0

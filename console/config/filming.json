@@ -1,0 +1,1328 @@
+{
+  "countdown_seconds": 5,
+  "presentations": {
+    "1": {
+      "date": "12/10",
+      "theme": "상자가 무엇을 느끼는지 한눈에",
+      "shots": "손으로 빛 가리기 → 미지근한 병과 온도 → 물기를 짠 휴지와 습도 → 지나가는 사람과 PIR.",
+      "measure": "가로는 시간, 세로는 실제 조도·°C·%RH·PIR입니다. 자극과 수치 변화, 경보와 정상 복귀를 한 화면에 담습니다."
+    },
+    "2": {
+      "date": "12/18",
+      "theme": "같은 조건에서 판단 개선 비교",
+      "shots": "가벼운 접촉과 들어 옮기기, 부드러운 이동과 흔들림, 마른 휴지와 젖은 휴지, 스치는 그림자와 지속 가림. 각 비교를 같은 구도로 3번 찍습니다.",
+      "measure": "같은 원시 기록의 즉시 임계 반응 횟수와 3표본 필터 반응 횟수를 비교합니다. 1분 소개는 손·상자·그래프·LED 순서로 편집합니다."
+    },
+    "3": {
+      "date": "1/6",
+      "theme": "사람 감지, 출입 권한과 두 상자의 실제 응답",
+      "shots": "빈 화면 → YOLO 사람 박스 → 등록·미등록 출입 → 두 상자 경보 → 삐·삐삐·삐 왕복.",
+      "measure": "자동 검증에서 정책, 재연결, 오류·복구, 업데이트 기록을 영상으로 저장합니다."
+    },
+    "4": {
+      "date": "2월",
+      "theme": "실제 영상으로 설계 검증",
+      "shots": "같은 구도에서 정상 운반과 흔들림을 3회 반복. 조도·습도의 실제 변화와 경보·복귀도 담습니다.",
+      "measure": "촬영 조건을 확인한 테이크만 집계해 즉시·필터 방식, 센서 주기, 복구와 보고서를 검증합니다."
+    }
+  },
+  "visible_pending": [
+    "P2-01",
+    "P2-02",
+    "P2-07"
+  ],
+  "clips": [
+    {
+      "shot_id": "P1-01",
+      "revision": "physical-v2",
+      "sensor": "light",
+      "title": "손으로 빛 가리기 · 조도 그래프와 경보 3단계",
+      "framing": "B의 조도 센서, 손이나 카드, 노트북 그래프, B의 LED가 한 프레임에 보이게 찍으세요.",
+      "scope": "밝은 상태 → 조금 가림 → 많이 가림 → 다시 밝게. 조도 수치에 따라 실제 LED와 버저가 바뀝니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "light",
+          "seconds": 69,
+          "title": "손을 치우고 실내 조도 기준값 잡기",
+          "detail": "센서와 LED를 가리지 않은 밝은 상태를 먼저 촬영하세요.",
+          "prompts": [
+            {
+              "target": "warning",
+              "title": "손이나 카드로 조도를 조금 가리세요",
+              "detail": "노란 LED와 한 번의 짧은 소리가 나올 때까지 천천히 가리세요.",
+              "timeout": 14
+            },
+            {
+              "target": "alarm",
+              "title": "센서를 더 가리세요",
+              "detail": "그래프의 경보선, 빨간 LED, 짧은 두 번의 소리를 함께 담으세요.",
+              "timeout": 14
+            },
+            {
+              "target": "normal",
+              "title": "손이나 카드를 치우세요",
+              "detail": "그래프가 기준으로 돌아오고 초록 LED로 바뀌는 순간을 담으세요.",
+              "timeout": 14
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 2
+    },
+    {
+      "shot_id": "P1-02",
+      "revision": "physical-v2",
+      "sensor": "tempC",
+      "title": "미지근한 병 가까이 · 온도 그래프",
+      "framing": "B의 온습도 센서, 미지근한 밀폐 물병, 노트북의 °C 그래프를 함께 찍으세요.",
+      "scope": "따뜻한 물체를 가까이 댔을 때 온도 그래프가 서서히 바뀝니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "tempC",
+          "seconds": 80,
+          "title": "물병을 내려두고 기준 온도 잡기",
+          "detail": "온도 수치와 센서 주변이 함께 보이게 찍으세요.",
+          "prompts": [
+            {
+              "target": "response",
+              "title": "미지근한 밀폐 물병을 센서 가까이에 두세요",
+              "detail": "센서에 닿지 않게 두고 °C가 서서히 오르는 그래프와 표시등을 찍으세요.",
+              "timeout": 34
+            },
+            {
+              "target": "normal",
+              "title": "물병을 치우세요",
+              "detail": "온도가 다시 내려가는 추세를 담으세요.",
+              "timeout": 12,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": "P1-03",
+      "revision": "physical-v2",
+      "sensor": "humidity",
+      "title": "물기를 짠 휴지 가까이 · 상대습도 그래프",
+      "framing": "휴지가 담긴 투명 컵, B의 온습도 센서, 노트북의 %RH 그래프가 함께 보이게 찍으세요.",
+      "scope": "젖은 휴지를 가까이 댔을 때 실제 상대습도와 경보가 바뀝니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "humidity",
+          "seconds": 72,
+          "title": "컵을 내려두고 마른 공기의 기준값 잡기",
+          "detail": "평상시 상대습도를 먼저 4–5초 담으세요.",
+          "prompts": [
+            {
+              "target": "response",
+              "title": "물기를 짠 휴지가 든 컵을 센서 가까이에 대세요",
+              "detail": "센서에 닿지 않게 두고 상대습도 %RH가 오르는 부분과 LED·버저를 담으세요.",
+              "timeout": 26
+            },
+            {
+              "target": "normal",
+              "title": "컵을 치우세요",
+              "detail": "상대습도가 내려가는 부분을 담으세요.",
+              "timeout": 12,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": "P1-04",
+      "revision": "physical-v2",
+      "sensor": "motion",
+      "title": "사람이 지나가면 · PIR 움직임 신호",
+      "framing": "사람이 B 앞을 지나가는 모습과 노트북의 0·1 그래프가 함께 보이게 찍으세요.",
+      "scope": "시야가 빈 상태와 사람이 지나가는 상태의 PIR 신호를 비교합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "motion",
+          "seconds": 54,
+          "title": "센서 시야를 비우고 기준값 잡기",
+          "detail": "카메라 위치를 고정하고 PIR 앞을 비워 주세요.",
+          "prompts": [
+            {
+              "target": "response",
+              "title": "한 사람이 PIR 앞을 옆으로 지나가세요",
+              "detail": "0에서 1로 바뀌는 화면과 B의 짧은 알림을 담으세요.",
+              "timeout": 15
+            },
+            {
+              "target": "normal",
+              "title": "PIR 시야를 다시 비워 주세요",
+              "detail": "신호가 0으로 돌아오는 순간을 담으세요.",
+              "timeout": 13,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": "P2-03",
+      "revision": "physical-v2",
+      "sensor": "imu",
+      "title": "책상 충격과 실제 들어 옮기기 · 고정 상자 조건",
+      "framing": "상자와 손 전체, 정지 기준부터 움직임이 보이는 IMU 그래프를 함께 찍으세요.",
+      "scope": "B를 책상에 둔 고정 실험에서 약한 충격과 들어 옮기는 동작의 감지 횟수를 비교합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "imu",
+          "seconds": 60,
+          "title": "B를 표시한 자리 위에 놓고 손 떼기",
+          "detail": "원래 위치가 화면에 보이게 찍으세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "상자를 그대로 두고 책상을 한 번 가볍게 두드리세요",
+              "detail": "상자가 원래 자리에 있는 모습과 짧은 그래프 변화를 담으세요.",
+              "timeout": 6,
+              "condition": "책상 가벼운 충격"
+            },
+            {
+              "target": "comparison_window",
+              "title": "상자를 두 손으로 들어 옆 위치에 놓으세요",
+              "detail": "한쪽을 살짝 들고 연속 움직임과 최종 위치가 보이게 찍으세요.",
+              "timeout": 8,
+              "condition": "상자 들어 옮기기"
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 3,
+      "compare": true
+    },
+    {
+      "shot_id": "P2-04",
+      "revision": "physical-v2",
+      "sensor": "imu",
+      "title": "천천히 이동과 가벼운 연속 흔들림 · 이동형 조건",
+      "framing": "양손으로 잡은 B 전체와 노트북의 회색·초록 IMU 그래프가 함께 보이게 찍으세요.",
+      "scope": "같은 IMU 데이터로 즉시 임계 판단과 3표본 필터 판단의 반응 횟수를 기록합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "imu",
+          "seconds": 62,
+          "title": "B를 평평하게 놓고 정지 기준 잡기",
+          "detail": "두 동작 모두 카메라 위치를 유지하세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "B를 천천히 수평으로 옮겼다가 놓으세요",
+              "detail": "케이블에 여유를 두고 일정한 움직임과 그래프를 담으세요.",
+              "timeout": 7,
+              "condition": "정상 이동 구간"
+            },
+            {
+              "target": "comparison_window",
+              "title": "B를 두 손으로 잡고 작게 2–3번 흔들어 놓으세요",
+              "detail": "연속 움직임을 찍고 같은 신호의 두 판단 횟수를 담으세요.",
+              "timeout": 8,
+              "condition": "제어된 연속 흔들림 구간"
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 3,
+      "compare": true
+    },
+    {
+      "shot_id": "P2-05",
+      "revision": "physical-v2",
+      "sensor": "humidity",
+      "title": "마른 휴지와 물기를 짠 휴지 · 습도 비교",
+      "framing": "두 컵을 순서대로 보여주고 같은 거리에서 센서와 %RH 그래프를 찍으세요.",
+      "scope": "같은 컵과 거리에서 마른 휴지와 젖은 휴지가 만든 차이를 분리해 보여줍니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "humidity",
+          "seconds": 78,
+          "title": "두 컵을 센서에서 치우고 기준 상대습도 잡기",
+          "detail": "마른 컵과 물기를 짠 휴지가 든 컵을 준비하세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "마른 휴지 컵을 센서 가까이에 대세요",
+              "detail": "이 컷에서 평상시 그래프와 알림 여부를 담으세요.",
+              "timeout": 8,
+              "condition": "마른 휴지 대조 구간"
+            },
+            {
+              "target": "comparison_window",
+              "title": "같은 위치에 물기를 짠 휴지 컵을 대세요",
+              "detail": "컵 높이와 거리를 유지하고 실제 %RH가 변하는 부분을 담으세요.",
+              "timeout": 19,
+              "condition": "물기를 짠 휴지 구간"
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 3,
+      "compare": true
+    },
+    {
+      "shot_id": "P2-06",
+      "revision": "physical-v2",
+      "sensor": "light",
+      "title": "스치는 그림자와 계속 가린 빛 · 조도 필터 비교",
+      "framing": "같은 손이나 카드, 같은 조도 센서, 노트북의 두 조도 선이 한 프레임에 들어오게 찍으세요.",
+      "scope": "스쳤을 때와 계속 가렸을 때 같은 센서 기록의 즉시 판단과 3표본 필터를 비교합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "light",
+          "seconds": 62,
+          "title": "주변 밝기 유지하며 기준값 잡기",
+          "detail": "별도 조명을 옮기지 않고 손이나 카드만 준비하세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "손이나 카드를 조도 센서 앞에서 잠깐 통과시키세요",
+              "detail": "짧은 변화를 2–3회 주고 그래프와 Pi 반응을 담으세요.",
+              "timeout": 7,
+              "condition": "잠깐 스친 그림자"
+            },
+            {
+              "target": "comparison_window",
+              "title": "같은 손이나 카드로 센서를 3초 이상 가렸다가 치우세요",
+              "detail": "필터가 이어지는 변화에 어떻게 반응하는지 담으세요.",
+              "timeout": 9,
+              "condition": "계속 가린 빛"
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 3,
+      "compare": true
+    },
+    {
+      "shot_id": "P3-01",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "사람이 들어오면 YOLO 박스가 생기는 장면",
+      "framing": "스마트폰 가로. 노트북 카메라 창을 왼쪽에 크게, 상자와 사람이 오른쪽에 보이게 두세요.",
+      "scope": "노트북의 B 카메라를 연 뒤 스마트폰 녹화를 누르세요. 화면 밖 → 카메라 앞 → 화면 밖을 한 번에 찍습니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "vision_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "camera_demo",
+          "title": "B 카메라 · 빈 화면부터",
+          "device": "B",
+          "prompts": [
+            {
+              "expect": "empty",
+              "title": "빈 카메라 화면을 찍으세요",
+              "detail": "B 카메라 정면을 비워 두고 빈 화면을 담으세요."
+            },
+            {
+              "expect": "present",
+              "title": "B 카메라 앞에 들어가 잠깐 서세요",
+              "detail": "상반신과 얼굴이 카메라에 들어오게 서서 사람 테두리를 담으세요."
+            },
+            {
+              "expect": "empty",
+              "title": "옆으로 한걸음 나가세요",
+              "detail": "사람 테두리가 사라질 때까지 화면을 유지하세요."
+            }
+          ]
+        }
+      ],
+      "software_fault": false,
+      "visual": "camera",
+      "story_actions": [
+        "B 카메라 앞을 비우고 빈 화면을 담으세요.",
+        "정면에 들어서서 사람 테두리가 생기는 순간을 담으세요.",
+        "옆으로 나간 뒤 테두리가 사라지는 순간까지 기다리세요."
+      ],
+      "supplies": "Pi B 카메라, 노트북, 촬영 참가자 한 명",
+      "monitor": "/camera?box=B"
+    },
+    {
+      "shot_id": "P3-02",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "다섯 출입 규칙과 오프라인 설정 동기화",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "각 Pi에서 등록·미등록, 허용 시간 안·밖 조건을 확인합니다. B 설정의 요청·적용 버전이 재연결 때 맞춰지는 과정도 담습니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "edge_A",
+        "edge_B",
+        "vision_A",
+        "vision_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "policy_matrix",
+          "title": "두 Pi에서 20가지 출입 규칙 점검",
+          "devices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "at": 0,
+          "kind": "offline_config",
+          "title": "B 연결 중단 → 설정 대기 → 적용",
+          "device": "B",
+          "seconds": 5
+        }
+      ],
+      "software_fault": true
+    },
+    {
+      "shot_id": "P3-03",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "A와 B의 두 경보가 한 사건으로 연결되는 장면",
+      "framing": "처음에 두 상자 A·B 라벨이 보이게 잡고, 빨간 LED와 중앙의 두 사건 연결 타임라인을 담으세요.",
+      "scope": "두 상자 출입 설정을 모두 거절로 둡니다. A에 서고, 화면 밖으로 나간 뒤, B에 서세요.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "vision_A",
+        "vision_B",
+        "closed_box_A",
+        "closed_box_B",
+        "gpio_A",
+        "gpio_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "camera_pair",
+          "title": "A 거절 → B 거절 → 중앙 연관"
+        }
+      ],
+      "software_fault": false,
+      "visual": "pair",
+      "story_actions": [
+        "A 카메라에만 얼굴이 보이게 서서 빨간 LED와 한 번의 경보음을 담으세요.",
+        "A 화면에서 나온 뒤 B 앞에서 같은 동작을 반복하세요.",
+        "노트북에서 A와 B 두 기록이 하나의 알림으로 묶이는 장면을 담으세요."
+      ],
+      "supplies": "Pi A·B 카메라, A·B 라벨, 두 카메라가 겹치지 않는 자리",
+      "monitor": "/camera?box=both"
+    },
+    {
+      "shot_id": "P3-04",
+      "revision": "physical-v2",
+      "sensor": "imu",
+      "title": "고정 상자 A · 손대기와 들어 옮기기 확인",
+      "framing": "A의 시작·끝 위치와 노트북 IMU 그래프를 한 화면에 담으세요.",
+      "scope": "A의 센서 데이터가 돌아오면 고정 상자 자체의 시나리오로 다시 확인합니다.",
+      "devices": [
+        "A"
+      ],
+      "prerequisites": [
+        "demo_A"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "A",
+          "sensor": "imu",
+          "seconds": 60,
+          "title": "고정 상자 A의 시작 위치와 정지 기준 잡기",
+          "detail": "센서가 정지한 화면을 먼저 찍으세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "손으로 A를 잠깐 건드리고 그대로 두세요",
+              "detail": "원래 위치에 있는 모습과 반응 유무를 담으세요.",
+              "timeout": 6,
+              "condition": "가벼운 접촉"
+            },
+            {
+              "target": "comparison_window",
+              "title": "A를 두 손으로 들어 옆 표시선에 놓으세요",
+              "detail": "움직임, 위치, 실제 Pi 판단을 담으세요.",
+              "timeout": 8,
+              "condition": "고정 상자 이동"
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 3,
+      "compare": true
+    },
+    {
+      "shot_id": "P3-05",
+      "revision": "physical-v2",
+      "sensor": "imu",
+      "title": "같은 이동과 흔들림을 다시 찍기",
+      "framing": "처음과 같은 구도에서 B의 손동작과 IMU 그래프를 담으세요.",
+      "scope": "서로 다른 두 동작을 다시 촬영해 필터가 한 번만 잘 보인 결과인지 확인합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "imu",
+          "seconds": 66,
+          "title": "B를 처음 구도에 놓고 기준값 잡기",
+          "detail": "손으로 집기 전 정지 그래프를 몇 초 담으세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "B를 처음 영상과 비슷한 속도로 옮기고 놓으세요",
+              "detail": "원시 신호·필터·실제 LED 반응을 함께 담으세요.",
+              "timeout": 8,
+              "condition": "부드러운 이동 재시연"
+            },
+            {
+              "target": "comparison_window",
+              "title": "B를 작은 폭으로 2–3번 흔들고 놓으세요",
+              "detail": "같은 조건의 재촬영입니다. 실제 반응 횟수를 비교할 수 있도록 결과까지 담으세요.",
+              "timeout": 8,
+              "condition": "짧은 흔들림 재시연"
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 3,
+      "compare": true
+    },
+    {
+      "shot_id": "P3-06",
+      "revision": "physical-v2",
+      "sensor": "light",
+      "title": "빛을 두 번 가렸다 치우기 · 반복해도 반응·복귀",
+      "framing": "같은 위치에서 손, B의 LED, 노트북 그래프가 끊김 없이 한 화면에 오게 찍으세요.",
+      "scope": "같은 조도 자극을 한 테이크 안에서 두 번 반복합니다. 실제 변화가 오고 사라질 때의 반응을 비교합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 15,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "light",
+          "seconds": 82,
+          "title": "손을 치우고 밝기 기준 잡기",
+          "detail": "첫 시작과 두 번째 시작을 비교할 수 있게 카메라 구도를 고정하세요.",
+          "prompts": [
+            {
+              "target": "response",
+              "title": "첫 번째로 손이나 카드를 대세요",
+              "detail": "그래프 변화와 즉시 확인되는 LED·버저를 담으세요.",
+              "timeout": 13
+            },
+            {
+              "target": "normal",
+              "title": "첫 번째 손을 치우세요",
+              "detail": "반응이 정상으로 돌아올 때까지 촬영하세요.",
+              "timeout": 11
+            },
+            {
+              "target": "response",
+              "title": "같은 거리에서 두 번째로 가리세요",
+              "detail": "같은 동작을 반복하고 두 번째 반응을 담으세요.",
+              "timeout": 13
+            },
+            {
+              "target": "normal",
+              "title": "두 번째 손을 치우세요",
+              "detail": "그래프의 두 번의 변화와 마지막 정상 상태를 함께 담으세요.",
+              "timeout": 11
+            }
+          ]
+        }
+      ],
+      "repeat_goal": 2
+    },
+    {
+      "shot_id": "P3-07",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "센서별 15개 오류 주입과 복구 확인",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "B 카메라·온습도·IMU·조도·PIR의 읽기 오류, 지연, 끊김을 각각 주입한 뒤 중앙 표시와 정상 복귀를 대조합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B",
+        "vision_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_matrix",
+          "title": "한 번에 한 개 입력 오류 주입",
+          "device": "B"
+        }
+      ],
+      "software_fault": true
+    },
+    {
+      "shot_id": "P3-08",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "두 Pi의 설정 OTA와 현재 앱·모델 버전 확인",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "두 Pi가 유효한 설정 패키지를 각각 적용하는 과정과 앱·모델 해시를 담습니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "edge_A",
+        "edge_B",
+        "vision_A",
+        "vision_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "config",
+          "title": "A 유효한 설정 패키지 보내기",
+          "device": "A"
+        },
+        {
+          "at": 0,
+          "kind": "config",
+          "title": "B 유효한 설정 패키지 보내기",
+          "device": "B"
+        },
+        {
+          "at": 0,
+          "kind": "model_versions",
+          "title": "A·B 앱·모델·설정 버전 대조",
+          "devices": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "software_fault": false
+    },
+    {
+      "shot_id": "P3-09",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "손상된 설정 패키지 거절과 마지막 적용 버전 확인",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "두 Pi에 잘못된 체크섬을 보내 오류 응답과 실행 중인 버전을 수집합니다. 실행 중 충돌에 대한 롤백은 별도 확인 항목입니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "edge_A",
+        "edge_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "reject_config",
+          "title": "A 잘못된 체크섬 거절 검증",
+          "device": "A"
+        },
+        {
+          "at": 0,
+          "kind": "reject_config",
+          "title": "B 잘못된 체크섬 거절 검증",
+          "device": "B"
+        }
+      ],
+      "software_fault": true
+    },
+    {
+      "shot_id": "P3-10",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "B 통신 중단 중 쌓인 레코드와 재수신 대조",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "웹에서 B의 데이터 수신을 잠시 멈췄다가 복구합니다. 끊긴 동안 Pi가 쌓은 실제 샘플 ID를 중앙 수신 확인과 맞춰 봅니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "edge_B",
+        "sensors_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "outbox",
+          "title": "수신 일시 중단 → 로컬 큐 → 재수신",
+          "device": "B",
+          "seconds": 7
+        }
+      ],
+      "software_fault": true
+    },
+    {
+      "shot_id": "P3-11",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "등록자는 초록, 미등록자는 빨강과 부저",
+      "framing": "스마트폰 가로. 노트북 카메라 창을 왼쪽에 크게, 상자와 사람이 오른쪽에 보이게 두세요.",
+      "scope": "B 카메라 창에서 동의한 한 명을 등록하고, B 정책을 ‘등록자만 언제든 출입’으로 설정하세요. 미등록 참가자도 준비하세요.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "personnel_B",
+        "closed_access_B",
+        "gpio_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "camera_demo",
+          "title": "B 출입 · 두 참가자를 같은 구도로",
+          "device": "B",
+          "mode": "access",
+          "prompts": [
+            {
+              "expect": "empty",
+              "title": "B 카메라 앞을 비워 주세요",
+              "detail": "두 사람 모두 일단 화면 밖에서 기다려 주세요."
+            },
+            {
+              "expect": "authorized",
+              "title": "등록한 사람이 정면에 서세요",
+              "detail": "초록 표시와 화면의 출입 허용 기록까지 담으세요."
+            },
+            {
+              "expect": "empty",
+              "title": "등록한 사람이 화면 밖으로 나가세요",
+              "detail": "빈 화면이 확인되면 참가자를 바꾸세요."
+            },
+            {
+              "expect": "unauthorized",
+              "title": "미등록 참가자가 같은 자리에 서세요",
+              "detail": "빨강 표시, 삐 소리와 화면의 출입 거절을 같이 담으세요."
+            },
+            {
+              "expect": "empty",
+              "title": "미등록 참가자가 화면 밖으로 나가세요",
+              "detail": "빈 화면과 남아 있는 출입 기록을 담으세요."
+            }
+          ]
+        }
+      ],
+      "software_fault": false,
+      "visual": "camera",
+      "story_actions": [
+        "카메라 화면을 열고 등록자·미등록자 두 사람을 준비하세요.",
+        "등록자가 정면에 서면 초록 LED와 화면의 허용 문구를 같이 찍으세요.",
+        "한 번 비운 뒤 미등록자가 서서 빨강 LED와 부저를 같은 구도로 찍으세요."
+      ],
+      "supplies": "동의한 참가자 두 명, Pi B, 노트북",
+      "monitor": "/camera?box=B"
+    },
+    {
+      "shot_id": "P3-12",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "A 삐 → B 삐삐 → A 삐 · 실제 응답 왕복",
+      "framing": "A 왼쪽, B 오른쪽. 두 LED와 노트북의 수신 줄이 동시에 보이게 찍고 휴대폰 마이크를 열어 두세요.",
+      "scope": "두 상자의 응답을 노트북이 받으면 다음 상자로 신호를 보냅니다. 각 수신 ID를 순서대로 기록합니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "edge_A",
+        "edge_B",
+        "gpio_A",
+        "gpio_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "relay",
+          "title": "A 신호와 B 응답 듣기"
+        }
+      ],
+      "software_fault": false,
+      "visual": "relay",
+      "story_actions": [
+        "A·B 라벨과 두 LED를 가로 화면에 담으세요.",
+        "A 파랑·삐 1번, B 초록·삐 2번, A 파랑·삐 1번까지 유지하세요.",
+        "옆 화면의 세 수신 표시를 마지막에 2초 더 담으세요."
+      ],
+      "supplies": "Pi A·B, 조용한 자리, 마이크가 켜진 스마트폰",
+      "monitor": "/validation?watch=P3-12"
+    },
+    {
+      "shot_id": "P3-13",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "두 카메라가 오프라인에서 경보, 사건은 B부터 도착",
+      "framing": "A·B의 빨간 LED와 부저를 연속으로 담고, 돌아온 노트북 화면에서 발생 시각·수신 시각을 보여 주세요.",
+      "scope": "두 상자의 중앙 데이터 경로를 일시 중단합니다. A 다음 B에서 경보를 일으키고, 복구 후 B가 먼저 수신되는 것을 보여 주세요.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "vision_A",
+        "vision_B",
+        "closed_box_A",
+        "closed_box_B",
+        "gpio_A",
+        "gpio_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "camera_pair",
+          "title": "오프라인 A 거절 → 오프라인 B 거절 → 역순 배송",
+          "offline": true
+        }
+      ],
+      "software_fault": true,
+      "visual": "pair",
+      "story_actions": [
+        "두 상자가 모두 ‘거절’ 정책인지 확인하세요.",
+        "안내 순서대로 A 앞에 섰다가 나와 B 앞에 서세요. 각 빨간 LED와 삐 소리를 담으세요.",
+        "복구 직후 노트북에서 발생 A→B, 수신 B→A를 보여 주세요."
+      ],
+      "supplies": "Pi A·B의 USB 카메라와 경보, 노트북",
+      "monitor": "/camera?box=both"
+    },
+    {
+      "shot_id": "P3-14",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "오프라인 B 흔들림 감지와 사건 복구",
+      "framing": "손·B 상자·LED는 화면 가까이 두고, 노트북의 연결 복구 화면을 뒤에 배치하세요.",
+      "scope": "B 수신이 멈춘 상태에서도 상자를 짧게 흔들면 Pi 경보가 반응합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "title": "오프라인 흔들림·복귀",
+          "device": "B",
+          "sensor": "imu",
+          "offline": true,
+          "seconds": 65,
+          "prompts": [
+            {
+              "target": "response",
+              "title": "B를 짧게 2~3번 흔들고 내려놓으세요",
+              "detail": "상자와 실제 LED·부저를 같이 담으세요.",
+              "timeout": 17
+            },
+            {
+              "target": "normal",
+              "title": "손을 떼고 정상 복귀를 담으세요",
+              "detail": "연결 복구 후 노트북의 그래프도 이어서 담으세요.",
+              "timeout": 18
+            }
+          ]
+        }
+      ],
+      "software_fault": true,
+      "visual": "imu",
+      "sensor": "imu",
+      "story_actions": [
+        "B를 평평한 자리에 놓고 기준값이 잡히길 기다리세요.",
+        "안내에 맞춰 작게 2~3번 흔들고 LED와 부저를 담으세요.",
+        "내려놓고 손을 뗀 뒤 그래프 수신과 정상 복귀를 보여 주세요."
+      ],
+      "supplies": "상자를 놓을 자리와 케이블 여유",
+      "monitor": "/graph"
+    },
+    {
+      "shot_id": "P3-15",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "오프라인 B 조도 변화와 단계별 현장 반응",
+      "framing": "가리는 손과 B의 LED를 화면에 크게 담고, 마지막 장면에서 노트북 그래프를 함께 보여 주세요.",
+      "scope": "B 연결이 잠시 끊겨도 손으로 빛을 가리면 상자의 LED·부저가 반응합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "title": "오프라인 조도 가림·복귀",
+          "device": "B",
+          "sensor": "light",
+          "offline": true,
+          "seconds": 65,
+          "prompts": [
+            {
+              "target": "response",
+              "title": "손으로 B의 조도 센서를 천천히 가리세요",
+              "detail": "상자 LED·부저가 바뀔 때까지 손을 유지하세요.",
+              "timeout": 16
+            },
+            {
+              "target": "normal",
+              "title": "손을 치우고 다시 밝아지게 하세요",
+              "detail": "LED 정상 복귀와 노트북 수신을 이어서 담으세요.",
+              "timeout": 16
+            }
+          ]
+        }
+      ],
+      "software_fault": true,
+      "visual": "light",
+      "sensor": "light",
+      "story_actions": [
+        "센서 주변을 밝게 두고 정상 LED를 담으세요.",
+        "빛을 가려 Pi 경보를 찍으세요.",
+        "손을 치우고 상자 정상 복귀와 수신 그래프를 함께 담으세요."
+      ],
+      "supplies": "센서를 가릴 손 또는 무광 카드",
+      "monitor": "/graph"
+    },
+    {
+      "shot_id": "P3-16",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "오프라인 상태의 인원 권한 대기와 복구 적용",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "이미 이 실습에 동의해 B에 등록한 참가자 권한으로 설정 대기와 복구를 확인합니다. 종료하면 처음 권한으로 돌아갑니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "personnel_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "personnel_sync",
+          "title": "B 인원 설정 일시 중단·재전송",
+          "device": "B"
+        }
+      ],
+      "software_fault": true
+    },
+    {
+      "shot_id": "P3-17",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "오프라인 고정 상자 A · 가벼운 접촉 뒤 실제 이동",
+      "framing": "같은 프레임에서 A 상자, 움직이는 손과 Pi LED를 크게 담으세요.",
+      "scope": "A의 IMU가 연결되어야 합니다. 가볍게 건드린 다음 들어 옮겨, 중앙 연결이 끊겨도 Pi가 실제 이동에 반응하는지 봅니다.",
+      "devices": [
+        "A"
+      ],
+      "prerequisites": [
+        "demo_A"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "title": "고정 상자 오프라인 이동",
+          "device": "A",
+          "sensor": "imu",
+          "offline": true,
+          "seconds": 65,
+          "prompts": [
+            {
+              "target": "response",
+              "title": "책상을 한 번 가볍게 건드린 뒤, 3초 후 A를 들어 옮기세요",
+              "detail": "접촉과 들어 옮기는 장면, 표시등 반응을 한 컷에 담으세요.",
+              "timeout": 23
+            },
+            {
+              "target": "normal",
+              "title": "상자를 놓고 손을 뗀 뒤 LED 복귀를 담으세요",
+              "detail": "연결 복귀와 중앙 재수신을 확인합니다.",
+              "timeout": 17
+            }
+          ]
+        }
+      ],
+      "software_fault": true,
+      "visual": "imu",
+      "sensor": "imu",
+      "story_actions": [
+        "A가 놓인 책상 가장자리를 가볍게 한 번 두드리세요.",
+        "3초 후 A를 두 손으로 들어 조금 옮기세요.",
+        "LED와 부저, 연결 복구 뒤 받은 사건 기록을 담으세요."
+      ],
+      "supplies": "고정 상자 A, 평평한 책상, 케이블 여유",
+      "monitor": "/graph"
+    },
+    {
+      "shot_id": "P4-01",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "운영 보고서 · 사건·환경·설정 변경 기록",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "최근 기록을 보고서로 묶어 경보 수, 카메라 관측 시간, 환경값, 설정 변경 이력을 확인합니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "report"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "report_view",
+          "title": "최근 24시간 보고서 생성",
+          "since_seconds": 86400
+        }
+      ],
+      "software_fault": false
+    },
+    {
+      "shot_id": "P4-02",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "B 통신 장애와 조도 오류가 겹칠 때 복구 검증",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "B에서 조도 오류와 전송 중단을 겹쳐 적용합니다. Pi의 실제 센서 기록 보존과 설정 적용, 제한 운전 후 복구를 확인합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "combined_fault",
+          "title": "조도 오류 + 전송 장애 + 설정 확인",
+          "device": "B",
+          "seconds": 6
+        }
+      ],
+      "software_fault": true
+    },
+    {
+      "shot_id": "P4-03",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "B 등록 해제 → 다시 등록 → 첫 데이터 재수신",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "B가 수집 목록에서 빠졌다가 돌아오는 상태와 실제 센서 수신을 기록합니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "lifecycle",
+          "title": "B 등록 상태와 스트림 복구",
+          "device": "B",
+          "seconds": 5
+        }
+      ],
+      "software_fault": false
+    },
+    {
+      "shot_id": "P4-04",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "설계 검증 · 원시 방식과 필터의 검출률 비교",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "같은 조건을 3회씩 반복한 뒤 촬영 조건을 확인하세요. 정상 동작 오경보와 자극 검출을 방식별로 비교하고 실측 샘플 주기를 점검합니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "edge_A",
+        "edge_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "validate_design",
+          "title": "실측 주기와 확정 촬영 조건 집계",
+          "devices": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "software_fault": false
+    },
+    {
+      "shot_id": "P4-05",
+      "revision": "physical-v2",
+      "sensor": "light",
+      "title": "한 화면에서 조도와 습도의 실제 경보",
+      "framing": "상자 B 옆에 작은 카드와 휴지 컵을 두고, 그래프 이름이 읽히도록 카메라를 고정하세요.",
+      "scope": "조도 변화와 상대습도 변화가 서로 다른 원인으로 기록되는 모습을 보여줍니다. 조도·습도 창을 같은 노트북에서 바꿔 찍고, 자극을 제거한 뒤 복귀까지 담으세요. 조도·습도 창을 같은 노트북에서 바꿔 찍고, 자극을 제거한 뒤 복귀까지 담으세요.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 28,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "light",
+          "seconds": 52,
+          "title": "첫 번째 · 조도 기준값 잡기",
+          "detail": "손과 컵을 센서에서 치우고 조도 그래프를 보여주세요.",
+          "prompts": [
+            {
+              "target": "response",
+              "title": "손으로 조도 센서를 가리세요",
+              "detail": "조도 그래프와 B 경보를 담으세요.",
+              "timeout": 13
+            },
+            {
+              "target": "normal",
+              "title": "손을 치우세요",
+              "detail": "초록 LED와 조도 복귀를 담으세요.",
+              "timeout": 11
+            }
+          ]
+        },
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "humidity",
+          "seconds": 65,
+          "title": "두 번째 · 상대습도 그래프로 전환",
+          "detail": "아직 컵을 대지 말고 화면이 %RH로 바뀌는 부분을 찍으세요.",
+          "prompts": [
+            {
+              "target": "response",
+              "title": "물기를 짠 휴지가 든 컵을 센서 가까이에 대세요",
+              "detail": "센서에 닿지 않게 두고 상대습도 %RH가 오르는 부분과 LED·버저를 담으세요.",
+              "timeout": 26
+            },
+            {
+              "target": "normal",
+              "title": "컵을 치우세요",
+              "detail": "상대습도가 내려가는 부분을 담으세요.",
+              "timeout": 12,
+              "optional": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "shot_id": "P4-06",
+      "revision": "p3-p4-v1",
+      "mode": "screen",
+      "title": "최근 한 시간 · 정상 복귀와 사건 보존 확인",
+      "framing": "브라우저의 실험 그래프가 16:9 영상으로 자동 저장됩니다.",
+      "scope": "최근 한 시간 기록으로 상태, 경보 건수와 설정 감사 흔적을 다시 읽습니다.",
+      "devices": [
+        "A",
+        "B"
+      ],
+      "prerequisites": [
+        "report"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "report_view",
+          "title": "최근 한 시간 보고서 생성",
+          "since_seconds": 3600
+        }
+      ],
+      "software_fault": false
+    },
+    {
+      "shot_id": "P4-07",
+      "revision": "p3-p4-v1",
+      "mode": "phone",
+      "title": "검증용 컷 · 부드러운 운반과 짧은 흔들림 3회",
+      "framing": "처음과 같은 구도에서 B의 손동작과 IMU 그래프를 담으세요.",
+      "scope": "같은 자리, 같은 속도, 같은 가로 구도로 세 번 촬영하세요. 각 영상을 확인하고 두 동작이 담겼다고 표시하면 P4 검증에 집계됩니다.",
+      "devices": [
+        "B"
+      ],
+      "prerequisites": [
+        "demo_B"
+      ],
+      "duration_seconds": 10,
+      "steps": [
+        {
+          "at": 0,
+          "kind": "sensor_response",
+          "device": "B",
+          "sensor": "imu",
+          "seconds": 66,
+          "title": "B를 처음 구도에 놓고 기준값 잡기",
+          "detail": "손으로 집기 전 정지 그래프를 몇 초 담으세요.",
+          "prompts": [
+            {
+              "target": "comparison_window",
+              "title": "B를 처음 영상과 비슷한 속도로 옮기고 놓으세요",
+              "detail": "원시 신호·필터·실제 LED 반응을 함께 담으세요.",
+              "timeout": 8,
+              "condition": "부드러운 이동 재시연"
+            },
+            {
+              "target": "comparison_window",
+              "title": "B를 작은 폭으로 2–3번 흔들고 놓으세요",
+              "detail": "같은 조건의 재촬영입니다. 실제 반응 횟수를 비교할 수 있도록 결과까지 담으세요.",
+              "timeout": 8,
+              "condition": "짧은 흔들림 재시연"
+            }
+          ]
+        }
+      ],
+      "software_fault": false,
+      "visual": "imu",
+      "sensor": "imu",
+      "story_actions": [
+        "B를 들어 표시한 위치까지 부드럽게 옮기고 내려놓으세요.",
+        "가동 범위를 벗어나는 짧은 흔들림을 2~3번 주고 내려놓으세요.",
+        "그래프의 즉시 반응과 3표본 필터 반응을 함께 찍으세요. 저장 뒤 두 촬영 조건을 확인하세요."
+      ],
+      "supplies": "상자 B, 두 정지 위치 표시, 케이블 여유",
+      "repeat_goal": 3,
+      "monitor": "/graph"
+    }
+  ]
+}

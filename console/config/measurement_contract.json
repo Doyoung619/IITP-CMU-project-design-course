@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "source": "01_RUN_EXPERIMENTS.md §5.1–§5.3",
+  "comparison_rules": {
+    "eligibility": "Use every valid evaluation trial collected under the frozen protocol. Retain misses and incorrect outcomes and keep pilot, rehearsal, training, showcase, pickup, replay and simulation distinct.",
+    "independence": "Count distinct physical trials. Group validation and test splits by action run, recording, device, person or session as appropriate. Keep adjacent windows from the same trial together.",
+    "protocol_freeze": "Before evaluation, record labels, matching window, duplicate rules, sensor and alarm conditions, method IDs and hashes, operating resource conditions, exclusions and timeouts.",
+    "clock_alignment": "Record wall time, monotonic time and clock or boot ID. Use same-clock interval estimates where possible. Report cross-device latency only with measured alignment uncertainty.",
+    "scope": "Record measured units, observation interval, number of eligible trials, paired or independent conditions, uncertainty method and excluded or unavailable evidence.",
+    "unknown": "Leave the numeric value empty and label the status pending until an eligible measurement exists."
+  },
+  "metrics": [
+    {
+      "metric_id": "event_detection_f1",
+      "unit": "%",
+      "higher_is_better": true,
+      "denominator_definition": "고정 매칭 규칙과 유효한 평가 시행의 TP·FP·FN",
+      "calculation": "100 * 2*TP / (2*TP + FP + FN) using matched independent accepted labels; include TP, FP and FN counts and matching settings."
+    },
+    {
+      "metric_id": "false_alarm_rate",
+      "unit": "%",
+      "higher_is_better": false,
+      "denominator_definition": "전체 정상 평가 시행",
+      "calculation": "100 * number of valid normal trials with at least one false alarm / number of valid normal trials under the frozen evaluation protocol."
+    },
+    {
+      "metric_id": "decision_alarm_latency",
+      "unit": "ms",
+      "higher_is_better": false,
+      "denominator_definition": "사건 시작과 판단·경보가 독립적으로 관측된 시행",
+      "calculation": "Use physical onset and observed decision or actuator time. Report median, p95 and n for successes, alongside missed detections and timeouts. Record which end point is measured."
+    },
+    {
+      "metric_id": "transport_cost",
+      "unit": "bytes",
+      "higher_is_better": false,
+      "denominator_definition": "같은 조건의 고정 측정 구간과 전송 범위",
+      "calculation": "Sum observed bytes under the stated measurement layer for equal-duration comparable raw, summary or event-only regimes. Report the time window and whether protocol overhead is observed."
+    },
+    {
+      "metric_id": "event_recovery",
+      "unit": "%",
+      "higher_is_better": true,
+      "denominator_definition": "오프라인 중 지속 저장된 고유 사건",
+      "calculation": "100 * count of eligible edge event IDs durably committed at central after recovery / count of eligible event IDs durably recorded at edge during the outage. Record duplicate deliveries separately."
+    },
+    {
+      "metric_id": "sync_rollback_time",
+      "unit": "s",
+      "higher_is_better": false,
+      "denominator_definition": "정해진 복구 조건과 관측된 각 초기·종료 상태",
+      "calculation": "Use the observed end of the experiment fault or rollback start and the confirmed policy/model/app version and resumed normal function. Report failures and timeouts separately."
+    },
+    {
+      "metric_id": "warning_lead_time",
+      "unit": "s",
+      "higher_is_better": true,
+      "denominator_definition": "실측 위험 기준에 도달한 독립 환경 시행",
+      "calculation": "Measure observed hazard threshold crossing minus warning time. Report realized hazard cycles, false warnings and the lead-time horizon."
+    },
+    {
+      "metric_id": "requirement_coverage",
+      "unit": "requirements",
+      "higher_is_better": true,
+      "denominator_definition": "21개 요구사항의 모든 필수 검사",
+      "calculation": "Count a registered requirement as verified only after every mandatory check has a verified_pass result. Divide by the 21 registered requirements."
+    }
+  ]
+}

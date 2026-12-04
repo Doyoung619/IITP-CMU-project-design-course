@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source": "01_RUN_EXPERIMENTS.md §7",
+  "files": {
+    "session.json": "Actual session identifiers, dates, mode and current counts.",
+    "hardware.json": "Observed device identities, physical and software status and mapping provenance.",
+    "method_registry.json": "Observed implementation, stage, parameter and model provenance.",
+    "requirements_matrix.csv": "Each mandatory check, its status and recorded evidence pointers.",
+    "take_manifest.csv": "Every filming attempt or retained setup state, retries and associated media status.",
+    "trial_manifest.csv": "Trials that entered recording, their observational ground truth and protocol validity.",
+    "media_manifest.csv": "Confirmed local media references or pending rows with unknown paths and timecodes left empty.",
+    "metrics.csv": "Actual metric values or pending rows. Definition and eligibility are in measurement_contract.json.",
+    "claim_evidence.csv": "Explicit claims with matching trial, method, media and raw evidence references.",
+    "measurements/*.jsonl": "Actual observed sensor, event, marker, ground truth, prediction, transport, health, OTA and operator action rows.",
+    "media/": "Copies of approved evidence originals. Repeated references may point to the same copied file.",
+    "figures/": "Measured figures when present.",
+    "provenance/*.json": "Files and hashes, resolved config, dataset split, measurement protocol version and actual verification records.",
+    "open_issues.md": "Missing evidence, unresolved hardware and unverified conditions.",
+    "handoff_summary.md": "Session counts and verification record.",
+    "checksums.sha256": "SHA-256 digest for every exported file beside the checksum list itself."
+  },
+  "execution_mode": ["real_hardware", "live_dev", "replay", "simulation"],
+  "stimulus_kind": ["physical", "software_fault_injection", "recorded", "synthetic"],
+  "dataset_role": ["calibration", "train", "test", "pilot", "rehearsal", "showcase", "pickup", "replay", "simulation", "unassigned"],
+  "check_status": ["not_started", "implemented_unverified", "verified_pass", "verified_fail", "blocked"],
+  "media_status": ["verified", "awaiting_media", "not_requested", "duration_pending"],
+  "conventions": {
+    "csv_encoding": "UTF-8",
+    "csv_collections": "JSON arrays or objects in one CSV field",
+    "unknown": "JSON null or an empty CSV field, with a state field when present",
+    "timestamps": "ISO 8601 with UTC offset when observed; milliseconds or monotonic_ns explicitly labeled",
+    "filming_date": "Observed take start converted to the configured capture timezone when available",
+    "media_paths": "Paths relative to the exported handoff after an approved original is copied",
+    "inclusion": "Pilot, rehearsal, showcase and pickup are retained but cannot substitute for held-out evaluation"
+  }
+}

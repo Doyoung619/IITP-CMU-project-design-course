@@ -1,0 +1,10 @@
+metric,method,flagged,trials,percent
+normal_flag_rate,raw,390,720,54.17
+normal_flag_rate,median3,124,720,17.22
+normal_flag_rate,median3_with_2x_bypass,142,720,19.72
+sustained_event_detection,raw,235,240,97.92
+sustained_event_detection,median3,220,240,91.67
+sustained_event_detection,median3_with_2x_bypass,220,240,91.67
+brief_event_detection,raw,234,240,97.5
+brief_event_detection,median3,0,240,0.0
+brief_event_detection,median3_with_2x_bypass,93,240,38.75

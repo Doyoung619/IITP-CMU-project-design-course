@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자동 실험과 영상 · Asset Box</title>
+  <link rel="stylesheet" href="/film.css">
+  <link rel="stylesheet" href="/evidence.css">
+  <script src="/validation.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Asset Box · 촬영 콘솔</a>
+    <div class="top-controls"><a href="/scenarios">시나리오 전체</a><a href="/camera">Pi 카메라</a></div>
+  </header>
+  <main class="evidence">
+    <h1 id="validation-title">자동 실험과 결과 영상</h1>
+    <p class="lede" id="validation-lede">실험을 한 번 실행하면 이 창의 그래프와 결과가 영상으로 저장됩니다.</p>
+    <section aria-label="자동 실험 설정" id="experiment-controls">
+      <div class="row">
+        <label for="validation-select">실험</label>
+        <select id="validation-select"></select>
+        <button type="button" id="validation-run" disabled>실험 실행 · 영상 저장</button>
+        <button type="button" id="validation-stop" hidden>실험 중단</button>
+      </div>
+      <p id="experiment-guide" class="note"></p>
+    </section>
+    <p class="status" id="validation-status" role="status"></p>
+    <div class="canvas-frame">
+      <canvas id="validation-board" width="1280" height="720" role="img" aria-label="실험 상태, 경과와 실측 결과"></canvas>
+    </div>
+    <section id="recorded-result" class="card download-result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">저장된 화면 영상</h2>
+      <video id="recording-preview" controls playsinline preload="metadata"></video>
+      <p><a id="download-recording" class="slot-link" download>영상 받기</a></p>
+    </section>
+  </main>
+</body>
+</html>

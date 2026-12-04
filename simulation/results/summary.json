@@ -1,0 +1,199 @@
+{
+  "evidence_mode": "software_in_loop_synthetic",
+  "seed": 26031203,
+  "sample_period_ms": 512,
+  "trial_count": 1200,
+  "trials_per_sensor_scenario": 60,
+  "sensors": {
+    "light": {
+      "baseline": 205,
+      "spread": 28,
+      "scale": 25,
+      "unit": "Arduino ADC count"
+    },
+    "tempC": {
+      "baseline": 24,
+      "spread": 2,
+      "scale": 0.45,
+      "unit": "degrees Celsius"
+    },
+    "humidity": {
+      "baseline": 42,
+      "spread": 9,
+      "scale": 3,
+      "unit": "percentage points RH"
+    },
+    "imu": {
+      "baseline": 0.65,
+      "spread": 0.32,
+      "scale": 1.2,
+      "unit": "unverified Arduino axis unit"
+    }
+  },
+  "scenarios": {
+    "quiet": {
+      "affected_samples": 0,
+      "amplitude_multiplier_range": [
+        0,
+        0
+      ],
+      "labeled_event": false
+    },
+    "isolated_nuisance": {
+      "affected_samples": 1,
+      "amplitude_multiplier_range": [
+        0.86,
+        2.05
+      ],
+      "labeled_event": false
+    },
+    "two_frame_nuisance": {
+      "affected_samples": 2,
+      "amplitude_multiplier_range": [
+        0.73,
+        1.43
+      ],
+      "labeled_event": false
+    },
+    "brief_event": {
+      "affected_samples": 1,
+      "amplitude_multiplier_range": [
+        1.08,
+        2.5
+      ],
+      "labeled_event": true
+    },
+    "sustained_event": {
+      "affected_samples": 5,
+      "amplitude_multiplier_range": [
+        0.92,
+        2.28
+      ],
+      "labeled_event": true
+    }
+  },
+  "method_source_sha256": {
+    "edge.py": "489cc3329ca0d33e8ef4efa70f408067809f9ff5f1e53d4af9f761d752b20b0c",
+    "experiment.py": "32bd4244b4066b08ad1d41d55322428f3e5c73a57972bac45933b103e046f423"
+  },
+  "detector": {
+    "normal_flag_rate": {
+      "raw": {
+        "flagged": 390,
+        "trials": 720,
+        "percent": 54.17,
+        "detected_with_delay": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "median3": {
+        "flagged": 124,
+        "trials": 720,
+        "percent": 17.22,
+        "detected_with_delay": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "difference_median_minus_raw_pp": -36.94,
+      "paired_stratified_bootstrap_95pct_pp": [
+        -39.17,
+        -34.72
+      ]
+    },
+    "sustained_event_detection": {
+      "raw": {
+        "flagged": 235,
+        "trials": 240,
+        "percent": 97.92,
+        "detected_with_delay": 235,
+        "median_ms": 299.0,
+        "p95_ms": 1272.4999999999998
+      },
+      "median3": {
+        "flagged": 220,
+        "trials": 240,
+        "percent": 91.67,
+        "detected_with_delay": 220,
+        "median_ms": 801.5,
+        "p95_ms": 1594.35
+      },
+      "difference_median_minus_raw_pp": -6.25,
+      "paired_stratified_bootstrap_95pct_pp": [
+        -9.58,
+        -3.33
+      ]
+    },
+    "brief_event_detection": {
+      "raw": {
+        "flagged": 234,
+        "trials": 240,
+        "percent": 97.5,
+        "detected_with_delay": 234,
+        "median_ms": 259.0,
+        "p95_ms": 485.35
+      },
+      "median3": {
+        "flagged": 0,
+        "trials": 240,
+        "percent": 0.0,
+        "detected_with_delay": 0,
+        "median_ms": null,
+        "p95_ms": null
+      },
+      "difference_median_minus_raw_pp": -97.5,
+      "paired_stratified_bootstrap_95pct_pp": [
+        -99.17,
+        -95.42
+      ]
+    },
+    "sustained_paired_delay": {
+      "n": 220,
+      "median_added_ms": 512.0,
+      "p95_added_ms": 512.0
+    }
+  },
+  "transport": {
+    "cases": [
+      {
+        "modeled_outage_s": 8,
+        "offline_injected_events": 8,
+        "durable_at_edge_before_reconnect": 8,
+        "send_once_unique_at_central": 0,
+        "outbox_unique_at_central": 8,
+        "retry_deliveries": 8,
+        "duplicate_rows_added": 0,
+        "unacked_after_retry": 0
+      },
+      {
+        "modeled_outage_s": 20,
+        "offline_injected_events": 20,
+        "durable_at_edge_before_reconnect": 20,
+        "send_once_unique_at_central": 0,
+        "outbox_unique_at_central": 20,
+        "retry_deliveries": 20,
+        "duplicate_rows_added": 0,
+        "unacked_after_retry": 0
+      },
+      {
+        "modeled_outage_s": 60,
+        "offline_injected_events": 60,
+        "durable_at_edge_before_reconnect": 60,
+        "send_once_unique_at_central": 0,
+        "outbox_unique_at_central": 60,
+        "retry_deliveries": 60,
+        "duplicate_rows_added": 0,
+        "unacked_after_retry": 0
+      }
+    ],
+    "total_offline_injected_events": 88,
+    "total_unique_recovered": 88,
+    "total_duplicate_deliveries": 88,
+    "duplicate_rows_added": 0
+  },
+  "scope": [
+    "Synthetic traces only. The historical Box B serial pilot informed the 512 ms sampling cadence.",
+    "Windowing and hysteresis compare the published filming profile against its immediate-threshold probe.",
+    "The transport impairment is a scripted application-link outage with a lost acknowledgement and a SQLite reopen.",
+    "No serial wiring, GPIO, face or person recognition, network throughput, hardware uptime or production fault rate was measured."
+  ]
+}

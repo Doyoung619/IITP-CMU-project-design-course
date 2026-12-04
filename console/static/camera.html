@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pi 카메라 · Asset Box</title>
+  <link rel="stylesheet" href="/film.css">
+  <link rel="stylesheet" href="/evidence.css">
+  <script src="/relay-chart.js" defer></script>
+  <script src="/camera.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/">Asset Box · 촬영 콘솔</a>
+    <div class="top-controls">
+      <a id="camera-scenarios" href="/scenarios">시나리오 전체</a>
+      <a id="camera-graph" href="/graph">센서 그래프</a>
+      <button id="camera-fullscreen" type="button">전체 화면</button>
+    </div>
+  </header>
+  <main class="evidence">
+    <h1 id="camera-title">Pi 카메라와 출입 기록</h1>
+    <div class="row lede" id="camera-picker" aria-label="카메라 선택">
+      <a class="slot-link" href="/camera?box=A">상자 A</a>
+      <a class="slot-link" href="/camera?box=B">상자 B</a>
+      <a class="slot-link" href="/camera?box=both">두 상자</a>
+      <span>사람은 초록 테두리, 얼굴은 노랑 테두리로 표시됩니다.</span>
+    </div>
+    <section id="two-cuts" class="two-cuts" hidden aria-label="Demo shots">
+      <nav class="row cut-tabs" aria-label="Choose a demo shot">
+        <button id="access-cut" type="button" aria-pressed="true">1. Register on A → Check on B</button>
+        <button id="relay-cut" type="button" aria-pressed="false">2. A ↔ B Beep Exchange</button>
+      </nav>
+      <div class="card cut-instructions">
+        <p id="cut-framing" class="cut-framing"></p>
+        <h2 id="cut-cue" role="status">Start recording on your phone</h2>
+        <p id="cut-detail" class="note"></p>
+        <ol class="cut-beats" id="access-beats">
+          <li id="beat-grant">Enroll on A</li><li id="beat-allow">B green · Access granted</li><li id="beat-deny">B red · Access denied + beep</li>
+        </ol>
+        <form id="transfer-form" class="row cut-actions">
+          <label><input id="transfer-consent" type="checkbox"> The participant consents to face enrollment</label>
+          <button id="transfer-register" type="submit" disabled>Enroll on A for access to B</button>
+        </form>
+        <div class="row cut-actions">
+          <button type="button" class="cut-go" id="cut-start" disabled>Start guided take</button>
+          <button type="button" id="quick-access" aria-pressed="false" hidden>Start B access check</button>
+          <button type="button" id="cut-stop" hidden>Stop take</button>
+          <span id="cut-progress" class="cut-progress" role="status"></span>
+        </div>
+        <p id="cut-error" class="status" data-error="true" hidden role="alert"></p>
+      </div>
+    </section>
+    <section id="feeds" class="feeds" aria-label="카메라 영상"></section>
+    <section class="relay-screen card" id="focused-relay-plot" hidden aria-labelledby="focused-relay-title">
+      <div class="row relay-plot-head"><h2 id="focused-relay-title">A ● → B ●● → A ●</h2><b id="focused-relay-count">0 / 3 received</b></div>
+      <canvas id="focused-relay-canvas" role="img" aria-label="Round-trip timing between the laptop and both boxes"></canvas>
+      <div id="focused-relay-receipts" class="relay-receipts"></div>
+    </section>
+    <section class="section" id="camera-history" aria-labelledby="camera-events-title">
+      <h2 id="camera-events-title">출입 사건 타임라인</h2>
+      <ol id="camera-events" class="timeline"><li>출입 기록을 기다리고 있습니다.</li></ol>
+    </section>
+    <section class="section" id="camera-config" aria-label="출입 설정">
+      <div class="forms">
+        <form class="card" id="profile-form">
+          <h2>촬영 참가자 등록</h2>
+          <div class="form-grid">
+            <label class="field">촬영에 쓸 카메라 <select id="enroll-camera"><option value="A">A</option><option value="B" selected>B</option></select></label>
+            <label class="field">참가자 별칭 <input id="profile-name" maxlength="32" placeholder="예를 들어 참가자 1"></label>
+            <div class="row" aria-label="권한을 적용할 상자">
+              <strong>권한 적용</strong>
+              <label><input id="permit-a" type="checkbox"> 상자 A</label>
+              <label><input id="permit-b" type="checkbox" checked> 상자 B</label>
+            </div>
+            <label><input id="profile-consent" type="checkbox"> 카메라 앞 참가자가 실습에 얼굴을 등록하는 데 동의했습니다.</label>
+            <p class="note">미리보기를 켠 뒤 한 명만 카메라 정면을 2초 바라보세요. 등록 사진 대신 얼굴 특징값을 저장합니다.</p>
+            <div class="row">
+              <button type="submit">등록하고 권한 보내기</button>
+              <button type="button" id="revoke-profile">선택한 상자에서 등록 제거</button>
+            </div>
+          </div>
+        </form>
+        <form class="card" id="policy-form">
+          <h2>상자별 출입 정책</h2>
+          <div class="form-grid">
+            <label class="field">상자 <select id="policy-box"><option value="A">A</option><option value="B" selected>B</option></select></label>
+            <label class="field">출입 규칙
+              <select id="policy-mode">
+                <option value="Open Anytime">모두 언제든 출입</option>
+                <option value="Open Periodic">정해진 시간에는 모두 출입</option>
+                <option value="Closed Anytime">등록자만 언제든 출입</option>
+                <option value="Closed Periodic">등록자만 정해진 시간에 출입</option>
+                <option value="Closed">모든 출입 거절</option>
+              </select>
+            </label>
+            <div class="row">
+              <label class="field">허용 시작 <input type="time" id="policy-start" value="09:00" required></label>
+              <label class="field">허용 종료 <input type="time" id="policy-end" value="17:00" required></label>
+            </div>
+            <p id="policy-status" class="note"></p>
+            <button type="submit">선택한 상자로 정책 보내기</button>
+          </div>
+        </form>
+      </div>
+      <p class="status" id="camera-message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

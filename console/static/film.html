@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#151917">
+  <title>Asset Box · 촬영 콘솔</title>
+  <link rel="stylesheet" href="/film.css">
+  <script src="/sensor-chart.js" defer></script>
+  <script src="/film.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">▣</span>Asset Box</a>
+    <div class="top-controls">
+      <span class="link-state" id="server-state" role="status">콘솔 연결 중</span>
+      <button type="button" id="voice" aria-pressed="false">음성 안내</button>
+      <button type="button" id="fullscreen" aria-pressed="false">전체 화면</button>
+      <a href="/camera?demo=two">두 컷 촬영</a>
+      <a href="/scenarios">시나리오 전체</a>
+      <a href="/validation">자동 실험</a>
+      <a href="/graph" class="open-graph" target="_blank" rel="noopener">그래프 전용 창 열기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <aside class="playlist" aria-labelledby="playlist-title">
+      <h2 id="playlist-title">발표별 촬영 목록</h2>
+      <div class="tabs" id="filters" aria-label="발표 선택"></div>
+      <div class="presentation-plan" id="presentation-plan" hidden>
+        <b id="plan-heading"></b><p id="plan-shots"></p><p id="plan-measure"></p>
+      </div>
+      <div id="clips" class="clips" aria-label="센서 시연 촬영 목록"></div>
+      <div id="screen-clips" class="screen-clips" hidden>
+        <h2>자동 녹화 실험</h2>
+        <div id="screen-list" class="clips"></div>
+      </div>
+      <details class="pending">
+        <summary id="pending-count">현장 검증 후 촬영할 장면</summary>
+        <ul id="pending"></ul>
+      </details>
+      <a class="download" href="/api/export">실험 기록 ZIP 받기 <span aria-hidden="true">↓</span></a>
+    </aside>
+
+    <div class="main-column">
+      <section class="stage" id="stage" data-phase="loading" aria-labelledby="scene-title">
+        <div class="stage-head">
+          <div>
+            <p class="scene-number" id="scene-number">촬영 콘솔</p>
+            <h1 id="scene-title">촬영 목록을 불러오는 중</h1>
+          </div>
+          <span class="slate" id="slate" hidden></span>
+        </div>
+
+        <div class="framing">
+          <span>스마트폰 구도</span>
+          <p id="framing">장면을 선택하면 찍어야 할 위치가 표시됩니다.</p>
+          <a id="scene-monitor" class="scene-monitor" target="_blank" rel="noopener" hidden>이 장면의 노트북 화면 열기 ↗</a>
+          <a id="camera-settings" class="scene-monitor" href="/camera" target="_blank" rel="noopener" hidden>카메라 등록·출입 설정 ↗</a>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div class="stage-actions">
+          <div class="buttons">
+            <button type="button" id="primary" class="primary" disabled>녹화 중 · 행동 안내 시작</button>
+            <button type="button" id="replay" hidden>다시 촬영 준비</button>
+            <button type="button" id="confirm-conditions" hidden>두 동작을 영상에서 확인했어요</button>
+            <button type="button" id="stop" class="stop" hidden>지금 중단 <kbd>Esc</kbd></button>
+          </div>
+          <p id="action-note">휴대폰에서 녹화를 시작한 뒤 버튼을 누르세요.</p>
+        </div>
+
+        <details class="storyboard" id="storyboard" open hidden>
+          <summary>촬영 구도 미리보기</summary>
+          <div class="story-body">
+            <figure class="frame-sketch">
+              <svg viewBox="0 0 374 152" role="img" aria-labelledby="sketch-title">
+                <title id="sketch-title">스마트폰 가로 화면에 노트북 그래프와 센서 상자를 담는 구도</title>
+                <rect class="sketch-frame" x="5" y="5" width="364" height="142" rx="12"></rect>
+                <path class="sketch-mark" d="M18 32V18h14M342 18h14v14M18 119v14h14m310 0h14v-14"></path>
+                <rect class="sketch-screen" x="26" y="30" width="152" height="82" rx="5"></rect>
+                <g id="sketch-chart">
+                  <path class="sketch-axis" d="M42 48v49h120"></path>
+                  <path class="sketch-line" d="M44 83h25l15-20 13 11 16-23 15 18 15-12 16 3"></path>
+                </g>
+                <g id="sketch-preview"></g>
+                <path class="sketch-mark" d="M34 115h136"></path>
+                <text class="sketch-caption" id="sketch-screen-label" x="102" y="132" text-anchor="middle">노트북 그래프</text>
+                <rect class="sketch-box" x="231" y="70" width="98" height="48" rx="6"></rect>
+                <circle class="sketch-sensor" cx="252" cy="77" r="4"></circle>
+                <circle class="sketch-led" cx="311" cy="99" r="5"></circle>
+                <text class="sketch-caption" id="sketch-box-label" x="280" y="134" text-anchor="middle">상자 B</text>
+                <text class="sketch-small" x="311" y="91" text-anchor="middle">LED</text>
+                <g id="sketch-stimulus"></g>
+              </svg>
+            </figure>
+            <div class="story-copy">
+              <p><b>준비물</b> <span id="story-supplies"></span></p>
+              <ol id="story-actions"></ol>
+            </div>
+          </div>
+        </details>
+
+        <div class="cue-area">
+        <div class="cue" id="cue">
+          <p class="cue-label" id="cue-label">촬영 준비</p>
+          <div class="cue-line">
+            <span class="countdown" id="countdown" hidden aria-hidden="true"></span>
+            <div>
+              <h2 id="cue-title">선택한 장면의 동작을 안내합니다</h2>
+              <p id="cue-detail"></p>
+            </div>
+          </div>
+          <p id="next-cue" class="next-cue" hidden></p>
+          <p id="announcer" class="sr-only" role="status"></p>
+        </div>
+        </div>
+        <details class="graph-preview" id="graph-preview" hidden>
+          <summary>실시간 그래프 미리보기</summary>
+        <section class="sensor-trace" id="sensor-trace" aria-label="Live sensor graph" hidden>
+          <div class="trace-head">
+            <div><h2 id="trace-name">Live sensor graph</h2><p id="trace-baseline"></p></div>
+            <div class="trace-value"><b id="trace-value">—</b><span id="trace-unit"></span></div>
+          </div>
+          <canvas id="trace-chart" aria-label="Recent sensor readings"></canvas>
+          <p id="trace-caption" class="trace-caption">Last 45 seconds</p>
+          <div class="trace-status"><strong id="trace-state" class="trace-state"></strong><span id="trace-driver"></span></div>
+        </section>
+        </details>
+
+      </section>
+
+      <section class="live" aria-labelledby="live-title">
+        <div class="live-header">
+          <h2 id="live-title">실제 장비 상태</h2>
+          <span id="session"></span>
+        </div>
+        <div id="devices" class="devices"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "timezone": "America/New_York",
+  "mapping_basis": "Lab operator maps the hostname, SSH identity and serial and camera paths before a physical run.",
+  "devices": [
+    {
+      "id": "A",
+      "ip": "box-a.local",
+      "user": "pi",
+      "hostname": "raspberrypi",
+      "identity": "REPLACE_WITH_ETC_MACHINE_ID",
+      "model": "Raspberry Pi 5 Model B Rev 1.1",
+      "os": "Debian GNU/Linux 13 (trixie), arm64",
+      "runtime": "Unverified for this installation.",
+      "storage_probe": "Unverified for this installation.",
+      "sensor_probe": "Unverified for this installation.",
+      "camera_probe": "Unverified for this installation.",
+      "edge": {
+        "serial_path": "/dev/serial/by-path/REPLACE_WITH_YOUR_PORT",
+        "serial_baud": 115200,
+        "serial_settle_s": 2,
+        "serial_expected_identity": "REPLACE_WITH_YOUR_PORT",
+        "serial_start_command": "s\n",
+        "camera_path": "/dev/v4l/by-id/usb-Generic_USB2.0_PC_CAMERA-video-index0",
+        "camera_capture_check": true,
+        "vision": {
+          "python": "/home/pi/lab1/cvtest/cv_env/bin/python",
+          "weights": "/home/pi/lab1/cvtest/yolo26n.pt"
+        },
+        "gpio_enabled": true,
+        "role": "fixed",
+        "timezone": "America/New_York"
+      }
+    },
+    {
+      "id": "B",
+      "ip": "box-b.local",
+      "user": "pi",
+      "hostname": "raspberrypi",
+      "identity": "REPLACE_WITH_ETC_MACHINE_ID",
+      "model": "Raspberry Pi 5 Model B Rev 1.1",
+      "os": "Debian GNU/Linux 13 (trixie), arm64",
+      "runtime": "Unverified for this installation.",
+      "storage_probe": "Unverified for this installation.",
+      "sensor_probe": "Unverified for this installation.",
+      "camera_probe": "Unverified for this installation.",
+      "edge": {
+        "serial_path": "/dev/serial/by-path/REPLACE_WITH_YOUR_PORT",
+        "serial_baud": 115200,
+        "serial_settle_s": 2,
+        "serial_expected_identity": "REPLACE_WITH_YOUR_PORT",
+        "serial_start_command": "s\n",
+        "camera_path": "/dev/v4l/by-id/usb-Generic_USB2.0_PC_CAMERA-video-index0",
+        "camera_capture_check": true,
+        "vision": {
+          "python": "/home/pi/lab1/cvtest/cv_env/bin/python",
+          "weights": "/home/pi/lab1/cvtest/yolo26n.pt"
+        },
+        "gpio_enabled": true,
+        "role": "mobile",
+        "timezone": "America/New_York"
+      }
+    }
+  ]
+}
